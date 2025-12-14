@@ -1,0 +1,170 @@
+TITLE: Temperature Sensor Driver Simulation
+SUBJECT: System Programming Assignment
+STUDENTS: Naveed Hassan (2022-CPE-20), Sawaira Nawaz (2022-CPE-17)
+LANGUAGE USED: Python
+------------------------------------------------------------
+
+1. INTRODUCTION
+------------------------------------------------------------
+This project is a simulation of a Temperature Sensor Driver. 
+In real operating systems, drivers interact with hardware 
+devices and provide an interface for applications to access 
+hardware data. Since actual hardware is not used in this 
+assignment, the driver is implemented through software 
+simulation.
+
+The project demonstrates how a real-world driver works by 
+splitting the system into three layers:
+
+1. Hardware Layer (Simulated)
+2. Driver Layer
+3. Application Layer
+
+This assignment helps understand driver architecture, 
+hardware abstraction, modular programming, and error handling.
+
+------------------------------------------------------------
+2. OBJECTIVE OF THE ASSIGNMENT
+------------------------------------------------------------
+- To understand the concept of hardware interaction in 
+  system programming.
+- To simulate a hardware temperature sensor using software.
+- To build a driver module that communicates with the 
+  simulated hardware.
+- To expose APIs for the user application to read temperature.
+- To demonstrate real driver features:
+    • Initialization
+    • Data reading
+    • Error handling
+    • Environmental simulation
+- To produce output similar to a real temperature sensor.
+
+------------------------------------------------------------
+3. PROJECT ARCHITECTURE
+------------------------------------------------------------
+The system is divided into layered architecture:
+
+A. Hardware Simulation Layer
+----------------------------------
+- Simulates a temperature sensor device.
+- Generates temperature values with noise.
+- Sometimes returns corrupted readings.
+- Temperature changes gradually over time to imitate physical
+  environmental changes.
+
+B. Driver Layer
+----------------------------------
+- Initializes the sensor.
+- Reads raw temperature data.
+- Validates and converts data.
+- Handles hardware errors (simulated).
+- Provides APIs:
+      read_celsius()
+      read_fahrenheit()
+
+C. Application Layer
+----------------------------------
+- Calls the driver functions.
+- Periodically reads temperature.
+- Displays values on the console.
+- Acts as the "user program" using the driver.
+
+------------------------------------------------------------
+4. FILE STRUCTURE
+------------------------------------------------------------
+TemperatureSensorDriver/
+│
+├── driver/
+│   ├── hardware_sim.py      -> Simulated hardware device
+│   ├── temp_driver.py       -> Driver implementation
+│   └── exceptions.py        -> Custom error handling
+│
+├── app/
+│   └── main.py              -> User-level application
+│
+├── docs/
+│   (optional documentation files)
+│
+├── README.md
+└── requirements.txt
+
+------------------------------------------------------------
+5. MODULE EXPLANATION
+------------------------------------------------------------
+
+A. hardware_sim.py
+----------------------------------
+This file simulates the behavior of an actual temperature 
+sensor. It generates values with slight noise, and sometimes 
+returns an error. It also modifies the base temperature over 
+time to simulate environmental changes.
+
+B. temp_driver.py
+----------------------------------
+This file acts as the system-level driver. It:
+- Initializes the sensor.
+- Fetches raw temperature data.
+- Throws exceptions if data is invalid.
+- Converts data from Celsius to Fahrenheit.
+
+C. exceptions.py
+----------------------------------
+Defines custom exceptions used by the driver to simulate 
+real-world hardware or driver failures.
+
+D. main.py
+----------------------------------
+This is the user application. It:
+- Initializes the driver.
+- Continuously reads temperature every second.
+- Displays values on the console.
+
+------------------------------------------------------------
+6. HOW THE SYSTEM WORKS
+------------------------------------------------------------
+
+STEP 1: Application starts.
+STEP 2: Application initializes the driver.
+STEP 3: Driver initializes the simulated hardware.
+STEP 4: Application requests temperature.
+STEP 5: Driver requests raw temperature from hardware layer.
+STEP 6: Hardware layer returns a temperature value:
+          - Valid value
+          - Corrupted value ("ERR")
+          - None (sensor disconnected)
+STEP 7: Driver validates the data:
+          - If valid → converts and returns it.
+          - If invalid → throws an appropriate exception.
+STEP 8: Application displays the final Celsius and Fahrenheit values.
+STEP 9: Hardware simulates environmental change.
+STEP 10: Process repeats every second.
+
+------------------------------------------------------------
+7. SAMPLE OUTPUT
+------------------------------------------------------------
+Initializing temperature sensor driver...
+Driver initialized successfully.
+
+Reading sensor data...
+
+Temperature: 25.10 °C | 77.18 °F
+Temperature: 24.86 °C | 76.74 °F
+Temperature: 25.15 °C | 77.27 °F
+Temperature: 24.92 °C | 76.85 °F
+...
+
+------------------------------------------------------------
+8. CONCLUSION
+------------------------------------------------------------
+This assignment successfully simulates a temperature sensor 
+driver using Python. The project reflects real-world system 
+programming concepts such as device drivers, hardware 
+abstraction, modular design, and error management.
+
+Even though the hardware is simulated, the design pattern, 
+modules, and flow closely resemble real driver development. 
+This makes the assignment highly useful for understanding 
+how drivers work in operating systems.
+
+------------------------------------------------------------
+END OF REPORT
